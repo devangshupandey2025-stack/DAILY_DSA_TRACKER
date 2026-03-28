@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LeetCode-inspired dark theme */
+:root {
+  --lc-bg-layer-1: 26 26 26;
+  --lc-bg-layer-2: 40 40 40;
+  --lc-bg-layer-3: 48 48 48;
+  --lc-bg-hover: 55 55 55;
+  --lc-text-primary: 239 241 246;
+  --lc-text-secondary: 175 176 179;
+  --lc-text-tertiary: 138 138 138;
+  --lc-brand-orange: 255 161 22;
+  --lc-easy: 0 184 163;
+  --lc-medium: 255 192 30;
+  --lc-hard: 255 55 95;
+  --lc-border: 61 61 61;
+  --lc-success: 44 187 93;
+  --lc-link: 10 132 255;
+  
+  /* Legacy mappings */
+  --background: 26 26 26;
+  --foreground: 239 241 246;
+  --card: 40 40 40;
+  --card-foreground: 239 241 246;
+  --primary: 255 161 22;
+  --primary-foreground: 26 26 26;
+  --secondary: 48 48 48;
+  --muted: 48 48 48;
+  --accent: 255 161 22;
+  --border: 61 61 61;
+}
+
+/* Force dark mode always for LeetCode style */
+.dark, :root {
+  --background: 26 26 26;
+  --foreground: 239 241 246;
+  --card: 40 40 40;
+  --card-foreground: 239 241 246;
+  --primary: 255 161 22;
+  --primary-foreground: 26 26 26;
+  --secondary: 48 48 48;
+  --muted: 48 48 48;
+  --accent: 255 161 22;
+  --border: 61 61 61;
+}
+
+* {
+  border-color: rgb(var(--lc-border));
+}
+
+body {
+  background: rgb(var(--lc-bg-layer-1));
+  color: rgb(var(--lc-text-primary));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* LeetCode gradient accent */
+.gradient-bg {
+  background: linear-gradient(135deg, 
+    rgb(255 161 22 / 0.1) 0%, 
+    rgb(255 192 30 / 0.05) 100%
+  );
+}
+
+/* Heatmap colors - LeetCode style */
+.heatmap-0 { background-color: rgb(var(--lc-bg-layer-3)); }
+.heatmap-1 { background-color: rgba(44, 187, 93, 0.3); }
+.heatmap-2 { background-color: rgba(44, 187, 93, 0.5); }
+.heatmap-3 { background-color: rgba(44, 187, 93, 0.7); }
+.heatmap-4 { background-color: #2cbb5d; }
+
+/* Glass morphism - LeetCode dark */
+.glass {
+  background: rgb(var(--lc-bg-layer-2) / 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--lc-border));
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgb(255 161 22 / 0.2); }
+  50% { box-shadow: 0 0 40px rgb(255 161 22 / 0.4); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Streak fire effect - LeetCode orange */
+.fire-gradient {
+  background: linear-gradient(135deg, #ffa116 0%, #ff6b35 50%, #ffc01e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effects - LeetCode style */
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  background-color: rgb(var(--lc-bg-hover));
+}
+
+/* LeetCode difficulty badges */
+.difficulty-easy {
+  color: rgb(var(--lc-easy));
+}
+.difficulty-medium {
+  color: rgb(var(--lc-medium));
+}
+.difficulty-hard {
+  color: rgb(var(--lc-hard));
+}
+
+/* Button styles - LeetCode inspired */
+.btn-primary {
+  @apply px-5 py-2.5 bg-[#ffa116] hover:bg-[#ffb84d] text-[#1a1a1a] rounded-lg font-medium 
+         transition-all duration-200 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-5 py-2.5 bg-[#303030] hover:bg-[#3d3d3d] text-[#eff1f6] 
+         rounded-lg font-medium border border-[#3d3d3d]
+         transition-all duration-200 active:scale-95;
+}
+
+.btn-dark {
+  @apply px-5 py-2.5 bg-transparent hover:bg-[#303030] text-[#eff1f6] 
+         rounded-lg font-medium transition-all duration-200;
+}
+
+/* Input styles - LeetCode style */
+.input-modern {
+  @apply w-full px-4 py-3 bg-[#303030] 
+         border border-[#3d3d3d] rounded-lg text-[#eff1f6]
+         focus:ring-2 focus:ring-[#ffa116] focus:border-[#ffa116]
+         transition-all duration-200 outline-none placeholder:text-[#8a8a8a];
+}
+
+/* LeetCode table styles */
+.lc-table {
+  @apply w-full;
+}
+
+.lc-table th {
+  @apply px-4 py-3 text-left text-sm font-medium text-[#afafb3] bg-[#282828];
+}
+
+.lc-table td {
+  @apply px-4 py-3 text-sm text-[#eff1f6] border-t border-[#3d3d3d];
+}
+
+.lc-table tr:hover td {
+  @apply bg-[#303030];
+}
+
+/* Scrollbar - LeetCode style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--lc-bg-layer-2));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--lc-border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4d4d;
+}
+
+/* LeetCode card styles */
+.lc-card {
+  @apply bg-[#282828] rounded-lg border border-[#3d3d3d];
+}
+
+.lc-card-header {
+  @apply px-4 py-3 border-b border-[#3d3d3d] flex items-center justify-between;
+}
+
+.lc-card-body {
+  @apply p-4;
+}
+
+/* LeetCode stat box */
+.lc-stat {
+  @apply bg-[#282828] rounded-lg p-4 border border-[#3d3d3d];
+}
+
+.lc-stat-value {
+  @apply text-2xl font-bold text-[#eff1f6];
+}
+
+.lc-stat-label {
+  @apply text-sm text-[#afafb3];
+}
+
+/* LeetCode badge */
+.lc-badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+}
+
+.lc-badge-easy {
+  @apply bg-[#00b8a3]/20 text-[#00b8a3];
+}
+
+.lc-badge-medium {
+  @apply bg-[#ffc01e]/20 text-[#ffc01e];
+}
+
+.lc-badge-hard {
+  @apply bg-[#ff375f]/20 text-[#ff375f];
+}
+
+/* LeetCode progress bar */
+.lc-progress {
+  @apply h-2 bg-[#3d3d3d] rounded-full overflow-hidden;
+}
+
+.lc-progress-bar {
+  @apply h-full rounded-full transition-all duration-500;
+}
+
+/* LeetCode sidebar nav */
+.lc-nav-item {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-[#afafb3] hover:text-[#eff1f6] hover:bg-[#303030] transition-all duration-200;
+}
+
+.lc-nav-item.active {
+  @apply text-[#eff1f6] bg-[#303030];
+}
+
+/* LeetCode tabs */
+.lc-tabs {
+  @apply flex gap-1 border-b border-[#3d3d3d];
+}
+
+.lc-tab {
+  @apply px-4 py-2 text-sm font-medium text-[#afafb3] hover:text-[#eff1f6] border-b-2 border-transparent transition-all duration-200;
+}
+
+.lc-tab.active {
+  @apply text-[#eff1f6] border-[#ffa116];
+}

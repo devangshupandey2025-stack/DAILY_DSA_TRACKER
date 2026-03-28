@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id               String   @id @default(cuid())
+  name             String
+  email            String   @unique
+  passwordHash     String   @map("password_hash")
+  currentStreak    Int      @default(0) @map("current_streak")
+  longestStreak    Int      @default(0) @map("longest_streak")
+  lastActivityDate DateTime? @map("last_activity_date")
+  createdAt        DateTime @default(now()) @map("created_at")
+  
+  // Reminder settings
+  reminderEnabled  Boolean  @default(false) @map("reminder_enabled")
+  reminderTime     String   @default("09:00") @map("reminder_time")
+  timezone         String   @default("UTC")
+
+  platformAccounts PlatformAccount[]
+  solvedProblems   SolvedProblem[]
+  dailyActivities  DailyActivity[]
+
+  @@map("users")
+}
+
+model PlatformAccount {
+  id           String @id @default(cuid())
+  userId       String @map("user_id")
+  platformName String @map("platform_name")
+  username     String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, platformName])
+  @@map("platform_accounts")
+}
+
+model Problem {
+  id           String @id @default(cuid())
+  platformName String @map("platform_name")
+  problemId    String @map("problem_id")
+  title        String
+  url          String @unique
+  
+  // AI-powered categorization
+  category     String?  // Main category: Arrays, Trees, Graphs, etc.
+  subcategory  String?  // Subcategory: Traversal, BFS, DFS, etc.
+  difficulty   String?  // Easy, Medium, Hard
+  concepts     String?  // JSON array of concepts: ["recursion", "backtracking"]
+
+  solvedBy SolvedProblem[]
+
+  @@unique([platformName, problemId])
+  @@map("problems")
+}
+
+model SolvedProblem {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  problemId String   @map("problem_id")
+  solvedAt  DateTime @default(now()) @map("solved_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, problemId, solvedAt])
+  @@map("solved_problems")
+}
+
+model DailyActivity {
+  id                  String   @id @default(cuid())
+  userId              String   @map("user_id")
+  date                DateTime
+  problemsSolvedCount Int      @default(0) @map("problems_solved_count")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("daily_activities")
+}
